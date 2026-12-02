@@ -1,0 +1,17 @@
+{
+  "outage": {
+    "equal": true,
+    "rebuilt_sha256": "b505a165ee92f5c7de70468ae5a43e4fd4bea2a1bcf2a1497f0bbb6cf678033c",
+    "source_sha256": "b505a165ee92f5c7de70468ae5a43e4fd4bea2a1bcf2a1497f0bbb6cf678033c"
+  },
+  "recovery": {
+    "equal": true,
+    "rebuilt_sha256": "8ead6b9723ae3e64fccceea1dade7f8f7e46a7c3ee0336d46fec5ce3b1c105a0",
+    "source_sha256": "8ead6b9723ae3e64fccceea1dade7f8f7e46a7c3ee0336d46fec5ce3b1c105a0"
+  },
+  "surge": {
+    "equal": true,
+    "rebuilt_sha256": "0a287fa04a60be35a5f9c480939ea0db726a971f01c6ac667211619fc6f86b11",
+    "source_sha256": "0a287fa04a60be35a5f9c480939ea0db726a971f01c6ac667211619fc6f86b11"
+  }
+}

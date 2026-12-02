@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#17372f" />
+    <title>Civic Relay · Corridor observatory</title>
+    <link rel="stylesheet" href="/assets/observatory.css" />
+    <script defer src="/assets/observatory.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="wrap mast-inner">
+        <div class="brand">
+          <svg width="34" height="33" viewBox="0 0 34 33" aria-hidden="true">
+            <path d="M2 27L14 6h7L9 27zm13 0L27 6h6L21 27z" fill="currentColor" /></svg
+          >Civic Relay<span class="brand-sub">/ Network systems</span>
+        </div>
+        <span class="lab"><i></i> Simulation lab</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <p class="eyebrow">NETWORK INTELLIGENCE &nbsp;/&nbsp; FIELD STUDY 01</p>
+          <h1>Corridor observatory<span>.</span></h1>
+          <p class="dek">Explore how a city traffic picture changes when the evidence changes.</p>
+        </div>
+        <div class="scene-control">
+          <label for="scenario">REPLAY SCENARIO</label
+          ><select id="scenario" disabled>
+            <option>Loading replays…</option>
+          </select>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Workspace views">
+        <button data-view="network" aria-pressed="true">Network overview</button
+        ><button data-view="quality" aria-pressed="false">Feed quality</button
+        ><button data-view="design" aria-pressed="false">Design notes</button>
+      </nav>
+      <div id="error" role="alert" hidden></div>
+      <div id="workspace" aria-busy="true">
+        <section class="strip" aria-label="Replay controls">
+          <button id="play" aria-label="Play replay" disabled>▶ Play</button
+          ><time id="clock">--:--:-- UTC</time
+          ><label for="scrub" class="sr-only">Replay frame</label
+          ><input type="range" id="scrub" min="0" max="24" value="12" disabled /><span
+            id="frameNo"
+            class="mono"
+            >FRAME — / —</span
+          >
+        </section>
+        <section id="network" aria-label="Network overview">
+          <div class="metrics" id="metrics"></div>
+          <div class="board">
+            <section class="map-card">
+              <div class="map-head">
+                <div>
+                  <span class="map-kicker">FIG. 01 &nbsp; / &nbsp; NETWORK SCHEMATIC</span>
+                  <h2>Meridian district</h2>
+                </div>
+                <span class="badge-map">SYNTHETIC</span>
+              </div>
+              <svg
+                id="map"
+                viewBox="0 0 690 300"
+                role="group"
+                aria-label="Interactive diagram of six fictional corridors"
+              ></svg>
+              <div class="legend">
+                <span><i class="green"></i>Flowing</span><span><i class="amber"></i>Slow</span
+                ><span><i class="red"></i>Congested</span
+                ><span><i class="gray"></i>Unverified</span>
+              </div>
+            </section>
+            <section class="detail" aria-live="off">
+              <div class="card-brow">
+                <span class="eyebrow">CORRIDOR BRIEF</span><span id="code" class="code">—</span>
+              </div>
+              <h2 id="name">Loading…</h2>
+              <div id="condition"></div>
+              <p id="fresh"></p>
+              <div class="measures">
+                <div><small>Last mean speed</small><strong id="speed">—</strong></div>
+                <div><small>Last occupancy</small><strong id="occupancy">—</strong></div>
+              </div>
+              <div class="trend-label">SPEED TREND <span>Last 12 frames</span></div>
+              <svg
+                id="trend"
+                viewBox="0 0 280 44"
+                role="img"
+                aria-label="Observed speed trend; gaps mean no current data"
+              ></svg>
+              <p class="small-note" id="observed"></p>
+            </section>
+          </div>
+          <section class="roster">
+            <div class="section-line">
+              <h2>Corridor register</h2>
+              <span class="eyebrow">SELECT A CORRIDOR TO INSPECT</span>
+            </div>
+            <div id="rows"></div>
+          </section>
+        </section>
+        <section id="quality" hidden>
+          <div class="section-line">
+            <h2>Delivery &amp; data quality</h2>
+            <span class="eyebrow">FROM THE JOURNAL</span>
+          </div>
+          <p id="insight" class="note"></p>
+          <div class="metrics" id="qualityStats"></div>
+          <div class="quality-grid">
+            <section class="panel">
+              <h3>Subscriber checkpoints</h3>
+              <p>Distance from each subscriber to the last accepted event.</p>
+              <div id="offsets"></div>
+            </section>
+            <section class="panel">
+              <h3>Latest arrivals</h3>
+              <p>Arrival order is not the same as observation time.</p>
+              <div id="arrivals"></div>
+            </section>
+          </div>
+        </section>
+        <section id="design" hidden>
+          <div class="section-line">
+            <h2>Inside Civic Relay</h2>
+            <span class="eyebrow">ENGINEERING NOTES</span>
+          </div>
+          <div class="notes-grid">
+            <article class="panel">
+              <span class="eyebrow">01 / CONTRACT</span>
+              <h3>One fact, many readers</h3>
+              <p>
+                The gateway publishes an immutable, versioned corridor observation. It does not
+                call a dashboard. Each subscriber keeps its own durable cursor.
+              </p>
+              <a href="/openapi.json">Inspect the API contract ↗</a>
+            </article>
+            <article class="panel">
+              <span class="eyebrow">02 / INVARIANT</span>
+              <h3>Silence is not free flow</h3>
+              <p>
+                Age is measured from observation time, not receipt time. After 30 seconds, the
+                last values are historical and the current condition becomes unverified.
+              </p>
+              <a href="/assets/emergency-use-cases.svg">View the four-actor UML ↗</a>
+            </article>
+            <article class="panel">
+              <span class="eyebrow">03 / BOUNDARY</span>
+              <h3>Evidence, not dispatch</h3>
+              <p>
+                This is a deterministic, read-only replay of fictional corridors. No routes, live
+                vehicles, patient data or signal-control functions are connected.
+              </p>
+              <a href="/metrics">Read fixture metrics ↗</a>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      <span><b>Civic Relay</b> &nbsp;/&nbsp; A systems design study by Olufemi Keripe</span
+      ><span>Fictional network · v1.0</span>
+    </footer>
+  </body>
+</html>

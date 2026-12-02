@@ -1,0 +1,6 @@
+*
+!requirements.lock
+!civicrelay/
+!civicrelay/**
+**/__pycache__
+**/*.pyc

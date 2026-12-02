@@ -1,0 +1,16 @@
+{
+  "suite": "pytest + branch coverage",
+  "python": "3.13.18",
+  "sqlite": "3.46.1",
+  "tests": 46,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "civicrelay Python package; excludes HTML/JS, documents, tooling and installed libraries",
+  "statements": 393,
+  "covered_lines": 389,
+  "branches": 82,
+  "covered_branches": 80,
+  "combined_coverage_pct": 98.74,
+  "coverage_gate_pct": 85
+}

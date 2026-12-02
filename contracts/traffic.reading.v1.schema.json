@@ -1,0 +1,63 @@
+{
+  "$defs": {
+    "Corridor": {
+      "enum": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "title": "Corridor",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One aggregate observation for a fictional corridor. Epoch seconds, UTC.",
+  "properties": {
+    "corridor": {
+      "$ref": "#/$defs/Corridor"
+    },
+    "event_id": {
+      "maxLength": 96,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9._:-]+$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "observed_at": {
+      "maximum": 4102444800,
+      "minimum": 0,
+      "title": "Observed At",
+      "type": "integer"
+    },
+    "occupancy_pct": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Occupancy Pct",
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "traffic.reading.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "speed_kmh": {
+      "maximum": 160,
+      "minimum": 0,
+      "title": "Speed Kmh",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "event_id",
+    "corridor",
+    "observed_at",
+    "speed_kmh",
+    "occupancy_pct"
+  ],
+  "title": "TrafficReading",
+  "type": "object"
+}

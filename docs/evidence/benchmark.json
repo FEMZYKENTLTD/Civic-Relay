@@ -1,0 +1,15 @@
+{
+  "scope": "warm local SQLite frame lookup + Pydantic parse; no HTTP, browser, network or ingest",
+  "python": "3.13.18",
+  "sqlite": "3.46.1",
+  "platform": "Linux x86_64",
+  "concurrency": 1,
+  "warmup_reads": 75,
+  "frames": 75,
+  "samples": 600,
+  "latency_ms": {
+    "p50": 0.1261,
+    "p95": 0.2247,
+    "p99": 0.3473
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "browser": "Chromium",
+  "keyboard_selection": true,
+  "stale_and_unknown": true,
+  "lag_recovery": true,
+  "play_pause": true,
+  "deep_link_reload": true,
+  "mobile_widths": [
+    320,
+    390
+  ],
+  "unexpected_network_hosts": 0,
+  "page_errors": 0
+}

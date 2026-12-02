@@ -1,0 +1,3 @@
+{"schema_version":"traffic.reading.v1","event_id":"example-new","corridor":"C02","observed_at":120,"speed_kmh":36,"occupancy_pct":41,"received_at":121}
+{"schema_version":"traffic.reading.v1","event_id":"example-old","corridor":"C02","observed_at":105,"speed_kmh":8,"occupancy_pct":90,"received_at":125}
+{"schema_version":"traffic.reading.v1","event_id":"example-new","corridor":"C02","observed_at":120,"speed_kmh":36,"occupancy_pct":41,"received_at":126}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 780 362" role="img" aria-labelledby="title desc">
+<title id="title">Emergency traffic information: four external actors and five use cases</title><desc id="desc">Sensor Gateway submits traffic readings. Traffic Operations Analyst inspects feed quality. Emergency Dispatcher compares corridors. Field Responder reads a corridor brief. Both comparison and briefing include a data-freshness check.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8" stroke="#18332f" stroke-width="1.6" fill="none"/></marker><g id="human" fill="white" stroke="#18332f" stroke-linecap="round" stroke-width="2.2"><circle cy="-20" r="7.5"/><path d="M0 -12V13 M-13 0L0 -6L13 0 M0 13L-11 30 M0 13L11 30" fill="none"/></g></defs>
+<rect width="780" height="362" fill="white"/><g stroke="#18332f" stroke-width="1.6" fill="none"><rect x="127" y="9" width="526" height="344"/><path d="M116 86H150 M628 86H702 M76 204H150 M628 204H702"/></g>
+<g fill="#f3f7f5" stroke="#18332f" stroke-width="1.6"><ellipse cx="242" cy="86" rx="92" ry="34"/><ellipse cx="536" cy="86" rx="92" ry="34"/><ellipse cx="242" cy="204" rx="92" ry="34"/><ellipse cx="536" cy="204" rx="92" ry="34"/><ellipse cx="390" cy="309" rx="100" ry="28"/></g>
+<g stroke="#18332f" stroke-width="1.6" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow)"><path d="M262 237L343 284"/><path d="M516 237L437 284"/></g>
+<g font-family="Times New Roman,serif" font-size="17" text-anchor="middle" fill="#142920"><text x="390" y="34" font-size="19" font-weight="bold">Emergency Traffic Information System</text>
+<rect x="3" y="51" width="113" height="70" fill="white" stroke="#18332f" stroke-width="1.5"/><text x="59" y="70">«actor»</text><text x="59" y="92">Sensor</text><text x="59" y="111">Gateway</text>
+<use xlink:href="#human" x="63" y="204"/><text x="63" y="260">Emergency</text><text x="63" y="281">Dispatcher</text>
+<use xlink:href="#human" x="715" y="86"/><text x="715" y="129">Traffic</text><text x="715" y="147">Operations</text><text x="715" y="165">Analyst</text>
+<use xlink:href="#human" x="715" y="204"/><text x="715" y="260">Field</text><text x="715" y="281">Responder</text>
+<text x="242" y="82">Submit traffic</text><text x="242" y="103">reading</text><text x="536" y="82">Inspect feed</text><text x="536" y="103">quality</text><text x="242" y="210">Compare corridors</text><text x="536" y="200">Read corridor</text><text x="536" y="221">brief</text><text x="390" y="315">Check data freshness</text>
+<text x="260" y="270" font-size="16">«include»</text><text x="521" y="270" font-size="16">«include»</text></g></svg>

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "civic-relay"
+version = "1.0.0"
+description = "A replayable traffic-information system for studying event-time correctness and durable publish–subscribe."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+authors = [{name = "Olufemi Keripe"}]
+dependencies = ["fastapi>=0.115,<1", "pydantic>=2.10,<3", "uvicorn>=0.34,<1"]
+
+[project.scripts]
+civic-relay = "civicrelay.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["civicrelay*"]
+
+[tool.setuptools.package-data]
+civicrelay = ["assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.coverage.run]
+branch = true
+source = ["civicrelay"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 85
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]

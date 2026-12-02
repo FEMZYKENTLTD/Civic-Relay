@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+actor "Sensor Gateway" as G
+actor "Emergency Dispatcher" as D
+actor "Traffic Operations Analyst" as A
+actor "Field Responder" as R
+rectangle "Emergency Traffic Information System" {
+ usecase "Submit traffic reading" as In
+ usecase "Inspect feed quality" as Q
+ usecase "Compare corridors" as C
+ usecase "Read corridor brief" as B
+ usecase "Check data freshness" as F
+}
+G -- In
+D -- C
+Q -- A
+B -- R
+C ..> F : <<include>>
+B ..> F : <<include>>
+@enduml
